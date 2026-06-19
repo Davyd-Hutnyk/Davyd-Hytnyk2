@@ -1,0 +1,162 @@
+import turtle
+
+pen = turtle.Turtle()
+pen.color("purple")
+pen.speed(0)
+pen.pensize(2)
+
+screen = turtle.Screen()
+screen.bgcolor("grey")
+screen.setup()
+turn = ["cross"]
+# змінна point не потрібна
+
+def draw_squre():
+    for i in range(4):
+        pen.forward(100)
+        pen.left(90) # була поза циклом
+    
+def draw_line():
+    for i in range(3):
+        draw_squre()
+        pen.forward(100) # була поза циклом
+
+def draw_field():
+    y = 100
+    for i in range(3):
+        pen.penup()
+        pen.goto(-150, y)
+        pen.pendown()
+        draw_line()
+        y -= 100
+        
+def draw_0(x, y):
+    pen.color("red")
+    pen.penup()
+    pen.goto(x + 50, y)
+    pen.pendown()
+    pen.circle(50)
+    
+def draw_x(x, y):
+     pen.color("red")
+     pen.penup()
+     pen.goto(x,y)
+     pen.pendown()
+     pen.goto(x + 100, y + 100)
+     pen.penup()
+     pen.goto(x, y + 100)
+     pen.pendown()
+     pen.goto(x + 100, y)
+     
+def click(x, y):
+    point_x = None
+    point_y = None
+
+    if -150 < x < -50:
+        point_x = -150
+    elif -50 < x < 50:
+        point_x = -50
+    elif 50 < x < 150:
+        point_x = 50
+        
+    if 100 < y < 200:
+        point_y = 100
+    elif 0 < y < 100:
+        point_y = 0
+    elif -100 < y < 0:
+        point_y = -100
+        
+    if point_x != None and point_y != None:
+        if turn[0] == "cross":
+            draw_x(point_x, point_y)
+            turn[0] = "zero" # тут було ==
+            print(turn[0])
+        else:
+            draw_0(point_x, point_y)
+            turn[0] = "cross" # тут було ==
+            
+pen2 = turtle.Turtle()
+screen = turtle.Screen()
+color = "Purple"
+
+def func_x2(x, y):
+    pen2.color("blue")
+    pen2.penup()
+    pen2.goto(x - 100, y + 100)
+    pen2.pendown()
+    pen2.circle(50)
+    
+func_x2(0, 0)
+
+def func2_x2(x, y):
+    pen2.color("blue")
+    pen2.penup()
+    pen2.goto(x, y + 100)
+    pen2.pendown()
+    pen2.circle(50)
+    
+func2_x2(0, 0)
+            
+def func3_x2(x, y):
+    pen2.color("blue")
+    pen2.penup()
+    pen2.goto(x + 100, y + 100)
+    pen2.pendown()
+    pen2.circle(50)
+    
+func3_x2(0, 0)         
+     
+def func4_x2(x, y):
+    pen2.color("blue")
+    pen2.penup()
+    pen2.goto(x - 100, y - 1)
+    pen2.pendown()
+    pen2.circle(50)
+    
+func4_x2(0, 0)       
+            
+def func5_x2(x, y):
+    pen2.color("blue")
+    pen2.penup()
+    pen2.goto(x + 1, y - 1)
+    pen2.pendown()
+    pen2.circle(50)
+    
+func5_x2(0, 0)
+
+def func6_x2(x, y):
+    pen2.color("blue")
+    pen2.penup()
+    pen2.goto(x + 100, y - 1)
+    pen2.pendown()
+    pen2.circle(50)
+    
+func6_x2(0, 0) 
+            
+def func7_x2(x, y):
+    pen2.color("blue")
+    pen2.penup()
+    pen2.goto(x - 100, y - 100)
+    pen2.pendown()
+    pen2.circle(50)
+    
+func7_x2(0, 0)
+
+def func8_x2(x, y):
+    pen2.color("blue")
+    pen2.penup()
+    pen2.goto(x + 1, y - 100)
+    pen2.pendown()
+    pen2.circle(50)
+    
+func8_x2(0, 0)      
+            
+def func9_x2(x, y):
+    pen2.color("blue")
+    pen2.penup()
+    pen2.goto(x + 100, y - 100)
+    pen2.pendown()
+    pen2.circle(50)
+    
+func9_x2(0, 0)      
+            
